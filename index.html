@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ECON 3015A Final Project | Justice Harper</title><style>
+* { box-sizing: border-box; }
+body { margin: 0; background: #fff; color: #25292e; font: 16px/1.65 Arial, Helvetica, sans-serif; }
+header, main, footer { max-width: 860px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+header { padding-top: 48px; padding-bottom: 24px; }
+header > div { border-bottom: 2px solid #263e55; padding-bottom: 22px; }
+h1 { font-size: 30px; line-height: 1.2; color: #263e55; margin: 0 0 10px; }
+header div div { color: #555; }
+main { padding-top: 4px; padding-bottom: 20px; }
+section { padding: 22px 0; border-bottom: 1px solid #ddd; }
+h2 { font-size: 21px; color: #263e55; margin: 0 0 12px; }
+p { margin: 8px 0 12px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 16px 0; }
+th, td { padding: 10px 8px; border-bottom: 1px solid #ddd; text-align: left; }
+th { background: #f0f2f4; color: #263e55; }
+th:not(:first-child), td:not(:first-child) { text-align: right; }
+tr.highlight { background: #edf1f5; font-weight: bold; }
+figure { margin: 24px 0; }
+.barrow { display: grid; grid-template-columns: 145px 1fr 65px; gap: 10px; align-items: center; margin: 10px 0; font-size: 14px; }
+.track { height: 15px; background: #eee; }
+.fill { height: 100%; background: #a5b2bf; }
+.fill.trend { background: #263e55; }
+a { color: #254e77; text-underline-offset: 3px; }
+footer { padding-top: 12px; padding-bottom: 32px; color: #666; font-size: 13px; }
+@media (max-width: 560px) { header, main, footer { padding-left: 16px; padding-right: 16px; } header { padding-top: 28px; } h1 { font-size: 26px; } table { font-size: 12px; } th, td { padding: 8px 4px; } .barrow { grid-template-columns: 110px 1fr 56px; gap: 6px; font-size: 12px; } }
+</style></head><body><header><div><h1>ECON 3015A Final Project</h1><div>Justice Harper</div></div></header><main><section><h2>1. Research question</h2><p>Can past S&amp;P 500 prices help predict if the market will go up the next trading day? This matters to investors who want to know if past prices can help predict future prices.</p><p>sp500.csv is a stock file containing S&amp;P 500 data from January 1990 up to November 2026. It includes information on open, high, low, close and volume.</p></section>
+<section><h2>historical data</h2><p>Target equals 1 when the next trading day closes higher and 0 otherwise.</p><p>Observations: 9282</p></section>
+<section><h2>backtest</h2><p>The model trains on the first 6,000 rows and tests up to 750 rows at a time.</p></section>
+<section><h2>modifications</h2><p>I changed min_samples_split from 100 to 50 to see if more splits would improve predictions. I kept everything else the same.</p></section>
+<section><h2>five-day price trend</h2><p>I was interested in whether the more recent data could be used to enhance the models. I included the 5 day % price change variable. As there is insufficient historical data for the initial 5 rows these were excluded. Both models are based on identical data and modelling assumptions.</p></section>
+<section><h2>Validation</h2><p>matching targets: 5 out of 5</p><p>manual trend: -2.799635<br>stored trend: -2.799635</p><p>same first test date: True<br>same last test date: True<br>test observations: 3281 3281</p><p>This does therefore show that the assessment was successful however it does not guarantee that future outcomes will be accurate.</p></section>
+<section><h2>conclusions</h2><table><thead><tr><th>model</th><th>precision</th><th>predicted up days</th><th>test observations</th></tr></thead><tbody><tr><td>original baseline</td><td>53.73%</td><td>268</td><td>3281</td></tr><tr><td>split size 50</td><td>52.66%</td><td>488</td><td>3281</td></tr><tr><td>matched baseline</td><td>50.79%</td><td>254</td><td>3281</td></tr><tr class="highlight"><td>five-day trend</td><td>58.36%</td><td>305</td><td>3281</td></tr><tr><td>always predict up</td><td>54.13%</td><td>3281</td><td>3281</td></tr></tbody></table><figure><div class="barrow"><span>original baseline</span><div class="track"><div class="fill" style="width:53.73%"></div></div><strong>53.73%</strong></div><div class="barrow"><span>split size 50</span><div class="track"><div class="fill" style="width:52.66%"></div></div><strong>52.66%</strong></div><div class="barrow"><span>matched baseline</span><div class="track"><div class="fill" style="width:50.79%"></div></div><strong>50.79%</strong></div><div class="barrow"><span>five-day trend</span><div class="track"><div class="fill trend" style="width:58.36%"></div></div><strong>58.36%</strong></div><div class="barrow"><span>always predict up</span><div class="track"><div class="fill" style="width:54.13%"></div></div><strong>54.13%</strong></div></figure><p>The initial precision (how many times an up day was correctly forecast) sat at 53.7%. This fell to 52.7% when the division size was altered.</p><p>On the same data, using a 5 day trend increased precision to 58.36% from 50.79%. Forecasting continuously that the market would go up produced a precision of 54.13%. Therefore, although the trend model had better precision than continuous up forecasts, it still only forecast 305 up days from 3,281 total days.</p><p>Whilst the 5 day trend did assist in this instance, this does not guarantee that the model would be profitable. Precision also fails to take into account the magnitude of price movements and transaction costs. I would then back test the model and assess its profitability (after costs).</p></section>
+<section><h2>reproducibility</h2><p>The original model and split size test came from the starter notebook. The five-day trend, comparison and validation are the additions to the project.</p><p><a href="Justice_Harper_Final_Project.ipynb">ECON 3015A Final Project (.ipynb)</a></p></section>
+<section><h2>Log</h2><p>1. <a href="https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html">Random Forest — scikit-learn</a>: min_samples_split controls how many samples are needed before a tree can split. A lower value allows more splits.</p><p>2. <a href="https://finance.yahoo.com/">Yahoo Finance</a> The original project uses yfinance for historical prices.</p></section>
+</main><footer>Justice Harper | ECON 3015A Final Project</footer></body></html>
